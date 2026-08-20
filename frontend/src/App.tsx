@@ -1,0 +1,2 @@
+import {useEffect,useState} from "react"; import {getProducts} from "./api"; import type {Product} from "./types";
+export default function App(){const [items,setItems]=useState<Product[]>([]);const[q,setQ]=useState("");useEffect(()=>{getProducts(q).then(setItems).catch(console.error)},[q]);return <main><h1>StoreFlow</h1><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search"/><ul>{items.map(p=><li key={p.id}>{p.name} - ${p.price} - {p.stock}</li>)}</ul></main>}

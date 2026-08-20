@@ -1,0 +1,1 @@
+import type {Product} from "./types"; export function totalInventoryValue(p:Product[]){return p.reduce((s,x)=>s+x.price*x.stock,0)} export function sortByName(p:Product[]){return [...p].sort((a,b)=>a.name.localeCompare(b.name))}
